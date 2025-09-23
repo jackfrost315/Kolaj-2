@@ -1,312 +1,98 @@
+**index.html**
+```html
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kolaj — Klub Online Logiky a Jazyka</title>
-  <meta name="description" content="Kolaj — záujmové krúžky a doučovanie online: angličtina, literatúra, logika a olympijská matematika. Pre deti 9–13 rokov." />
-  <style>
-    :root{
-      --accent:#2c7a7b; /* teal */
-      --accent-2:#f6ad55; /* orange */
-      --muted:#6b7280;
-      --bg:#f7fafc;
-      --card:#ffffff;
-      --radius:14px;
-      --maxw:1100px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:var(--bg); color:#0f172a; line-height:1.45;
-      -webkit-font-smoothing:antialiased;
-    }
-
-    .wrap{max-width:var(--maxw);margin:30px auto;padding:20px}
-
-    /* header */
-    header.site{background:linear-gradient(135deg,var(--accent),#255e61);color:#fff;border-radius:calc(var(--radius));padding:36px}
-    header .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;gap:12px;align-items:center}
-    .logo{width:64px;height:64px;border-radius:12px;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
-    .brand h1{font-size:20px;margin:0}
-    .brand p{margin:0;font-size:13px;opacity:.95}
-
-    nav{display:flex;gap:10px;flex-wrap:wrap}
-    nav a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
-    nav a:hover{background:rgba(255,255,255,0.08)}
-
-    .hero{display:flex;gap:24px;align-items:center;margin-top:20px}
-    .hero-left{flex:1}
-    .hero h2{margin:0;font-size:28px}
-    .hero p{color:rgba(255,255,255,0.95);margin:12px 0 20px}
-    .cta-buttons{display:flex;gap:12px}
-    .btn{background:#fff;color:var(--accent);padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700}
-    .btn.alt{background:transparent;border:2px solid rgba(255,255,255,.15);color:#fff}
-
-    .hero-right{width:260px;display:flex;flex-direction:column;gap:12px}
-    .feature-card{background:rgba(255,255,255,0.12);padding:12px;border-radius:10px}
-    .feature-card h4{margin:0 0 6px;color:#fff}
-
-    /* main content */
-    main{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:20px}
-    .card{background:var(--card);border-radius:10px;padding:18px;box-shadow:0 6px 20px rgba(18,24,38,0.06)}
-
-    /* sections */
-    section h3{margin-top:0}
-
-    .grid-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .small{font-size:14px;color:var(--muted)}
-
-    /* timetable */
-    .timetable{display:flex;flex-direction:column;gap:8px}
-    .time-row{display:flex;justify-content:space-between;padding:10px;border-radius:8px;background:linear-gradient(90deg,#eff6ff, #f7fbfc)}
-
-    /* profiles */
-    .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .profile{display:flex;gap:12px;align-items:center}
-    .avatar{width:56px;height:56px;border-radius:50%;background:var(--accent-2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
-
-    /* price table */
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:10px;text-align:left;border-bottom:1px solid #eef2f7}
-    th{background:#f8fafc}
-
-    /* FAQ */
-    .faq .item{padding:12px;border-left:4px solid var(--accent);margin-bottom:10px;background:#fff}
-
-    /* sidebar */
-    aside .panel{position:sticky;top:24px}
-    .contact-cta{background:linear-gradient(90deg,#fff,#f8fff9);padding:14px;border-radius:10px;text-align:center}
-    .contact-cta a{display:inline-block;margin-top:8px;padding:8px 12px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none}
-
-    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
-
-    /* responsive */
-    @media(max-width:900px){
-      main{grid-template-columns:1fr}
-      .hero{flex-direction:column}
-      .hero-right{width:100%}
-      .grid-cards{grid-template-columns:1fr}
-      .profiles{grid-template-columns:1fr}
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolaj – Klub Online Logiky a Jazyka</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
-    <header class="site card">
-      <div class="top">
-        <div class="brand">
-          <div class="logo">K</div>
-          <div>
-            <h1>Kolaj</h1>
-            <p>Klub Online Logiky a Jazyka</p>
-          </div>
-        </div>
-        <nav aria-label="Hlavná navigácia">
-          <a href="#ponuka">Ponuka</a>
-          <a href="#kruzky">Krúžky</a>
-          <a href="#doucovanie">Doučovanie</a>
-          <a href="#profil">Lektori</a>
-          <a href="#harmonogram">Harmonogram</a>
-          <a href="#cenik">Cenník</a>
-          <a href="#kontakt">Kontakt</a>
-        </nav>
+  <header>
+    <h1>Kolaj</h1>
+    <p>Klub Online Logiky a Jazyka</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#kruzky">Krúžky</a></li>
+      <li><a href="#doucovanie">Doučovanie</a></li>
+      <li><a href="#profily">Vedúci</a></li>
+      <li><a href="#cas">Harmonogram</a></li>
+      <li><a href="#cennik">Cenník</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <section id="kruzky">
+    <h2>Ponuka krúžkov</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Literatúra a Konverzácia</h3>
+        <p>Čítanie s porozumením, objavovanie literatúry, kritické myslenie a kladenie otázok.</p>
+        <p><strong>Vek:</strong> 9–11, 12–13</p>
+        <p><strong>Časy:</strong> Utorky 15:30–16:30, 17:00–18:00</p>
       </div>
-
-      <div class="hero">
-        <div class="hero-left">
-          <h2>Učenie s radosťou — online aj bezpečne</h2>
-          <p>Interaktívne krúžky a doučovanie zamerané na angličtinu, literatúru, logiku a olympijskú matematiku. Programy pre vekové skupiny 9–13 rokov.</p>
-          <div class="cta-buttons">
-            <a class="btn" href="#kontakt">Prihlásiť sa</a>
-            <a class="btn alt" href="#o-nas">Viac informácií</a>
-          </div>
-        </div>
-        <div class="hero-right">
-          <div class="feature-card">
-            <h4>Ponuka krúžkov</h4>
-            <p class="small">Literatúra a konverzácia, Konverzácia v angličtine, Logika a olympijská matematika</p>
-          </div>
-          <div class="feature-card">
-            <h4>Ponuka doučovania</h4>
-            <p class="small">Matematika, slovenčina, angličtina — skupinové a individuálne formáty</p>
-          </div>
-          <div class="feature-card">
-            <h4>Vekové kategórie</h4>
-            <p class="small">Krúžky: 9–11, 12–13 • Doučovanie: 10–15</p>
-          </div>
-        </div>
+      <div class="card">
+        <h3>Konverzácia v Angličtine</h3>
+        <p>Viaceré úrovne konverzácie podporujúce rozprávanie a myslenie v angličtine.</p>
+        <p><strong>Vek:</strong> 9–11, 12–13</p>
+        <p><strong>Časy:</strong> Utorky a stredy 14:00–15:00</p>
       </div>
-    </header>
-
-    <main>
-      <div>
-        <section id="ponuka" class="card">
-          <h3>Ponuka</h3>
-          <p>Kolaj ponúka záujmové krúžky a doučovanie pre deti, s dôrazom na rozvoj jazykových zručností, čítania s porozumením, logického myslenia a prípravy na súťaže.</p>
-
-          <div class="grid-cards" style="margin-top:12px">
-            <div class="card small">
-              <h4>Ponuka krúžkov</h4>
-              <ul>
-                <li>Literatúra a konverzácia – čítanie s porozumením, diskusie o dielach</li>
-                <li>Konverzácia v angličtine – viac úrovní, rozhovory a aktivity</li>
-                <li>Logika a olympijská matematika – hádanky, úlohy, súťaže</li>
-              </ul>
-            </div>
-            <div class="card small">
-              <h4>Ponuka doučovania</h4>
-              <ul>
-                <li>Matematika (skupinová + individuálna)</li>
-                <li>Slovenčina (jazyk, gramatika, písanie)</li>
-                <li>Angličtina (individuálne úrovne)</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="kruzky" class="card" style="margin-top:16px">
-          <h3>Informácie o krúžkoch</h3>
-          <p>Krúžky sú rozdelené podľa vekových kategórií a sú navrhnuté tak, aby rozvíjali zručnosti hravou a interaktívnou formou.</p>
-
-          <h4>Detailnejšie</h4>
-          <ul>
-            <li><strong>Literatúra a Konverzácia:</strong> zameranie na čítanie s porozumením, spoznávanie národnej aj medzinárodnej literatúry, základy hlbokého chápania a kladenia otázok.</li>
-            <li><strong>Konverzácia v anglickom jazyku:</strong> rôzne úrovne, rozhovory podporujúce porozumenie a myslenie v cudzom jazyku.</li>
-            <li><strong>Logika a Olympijská matematika:</strong> riešenie logických úloh, hádaniek a rebusov pre rozvoj kreativity a kritického myslenia, príprava na olympiády.</li>
-          </ul>
-        </section>
-
-        <section id="doucovanie" class="card" style="margin-top:16px">
-          <h3>Informácie o doučovaní</h3>
-          <p>Ponúkame unikátny formát: kombinácia skupinového a individuálneho doučovania pre lepšie výsledky a motiváciu.</p>
-          <ul>
-            <li>Vek: 10–15 rokov</li>
-            <li>Formát: 1–2 skupinové lekcie na začiatku týždňa + individuálne doučovanie v nasledujúcom týždni</li>
-          </ul>
-        </section>
-
-        <section id="profil" class="card" style="margin-top:16px">
-          <h3>Profily vedúcich</h3>
-          <div class="profiles">
-            <div class="profile">
-              <div class="avatar">MA</div>
-              <div>
-                <strong>Mgr. Martina Adamcová</strong>
-                <div class="small">Lektorka literatúry a angličtiny • 8 rokov praxe</div>
-              </div>
-            </div>
-
-            <div class="profile">
-              <div class="avatar">PK</div>
-              <div>
-                <strong>PhDr. Peter Kováč</strong>
-                <div class="small">Matematika a logika • príprava na olympiády</div>
-              </div>
-            </div>
-
-            <div class="profile">
-              <div class="avatar">JS</div>
-              <div>
-                <strong>Jana Šimková</strong>
-                <div class="small">Doučovanie slovenčiny a angličtiny • individuálne prístupy</div>
-              </div>
-            </div>
-
-            <div class="profile">
-              <div class="avatar">LK</div>
-              <div>
-                <strong>Ľubo Krajčík</strong>
-                <div class="small">Online moderátor a IT podpora</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="harmonogram" class="card" style="margin-top:16px">
-          <h3>Časový harmonogram</h3>
-          <div class="timetable">
-            <div class="time-row"><div>Literatúra a Konverzácia</div><div>Utorok 15:30–16:30, 17:00–18:00</div></div>
-            <div class="time-row"><div>Matematika a Logika</div><div>Streda 15:00–16:00</div></div>
-            <div class="time-row"><div>Konverzácia v anglickom jazyku</div><div>Utorok, Streda 14:00–15:00</div></div>
-          </div>
-          <p class="small" style="margin-top:8px">Poznámka: Detailný rozpis pre každú vekovú skupinu bude zaslaný po prihlásení.</p>
-        </section>
-
-        <section id="cenik" class="card" style="margin-top:16px">
-          <h3>Cenník (orientačne)</h3>
-          <table>
-            <thead><tr><th>Služba</th><th>Cena</th></tr></thead>
-            <tbody>
-              <tr><td>Krúžok (mesačne) – skupina</td><td>30 €</td></tr>
-              <tr><td>Doučovanie – skupina (mesačne)</td><td>45 €</td></tr>
-              <tr><td>Doučovanie – individuálne (1 hod.)</td><td>18 €</td></tr>
-              <tr><td>Skúšobná hodina</td><td>zadarmo</td></tr>
-            </tbody>
-          </table>
-          <p class="small">V prípade záujmu zašleme presný cenník podľa počtu hodín a formátu.</p>
-        </section>
-
-        <section id="faq" class="card" style="margin-top:16px">
-          <h3>Často kladené otázky</h3>
-          <div class="faq">
-            <div class="item">
-              <strong>Aký je odporúčaný vek detí?</strong>
-              <p>Krúžky: 9–11 a 12–13 rokov. Doučovanie: 10–15 rokov.</p>
-            </div>
-            <div class="item">
-              <strong>Ako prebiehajú online hodiny?</strong>
-              <p>Hodiny prebiehajú cez bezpečné video prostredie s interaktívnymi nástrojmi. Každá hodina má lektora a asistenta (podľa potreby).</p>
-            </div>
-            <div class="item">
-              <strong>Potrebné vybavenie?</strong>
-              <p>Počítač alebo tablet s webkamerou, slúchadlá a stabilné internetové pripojenie.</p>
-            </div>
-            <div class="item">
-              <strong>Môžem zrušiť alebo preplatiť?</strong>
-              <p>Podmienky zrušenia a platby upresníme pri registrácii. Zvyčajne požadujeme 7-dňové zrušenie pre mesačné balíčky.</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="kontakt" class="card" style="margin-top:16px">
-          <h3>Kontakt</h3>
-          <p>Máte záujem zapísať svoje dieťa alebo sa chcete opýtať? Napíšte na <a href="mailto:info@kolaj.sk">info@kolaj.sk</a> alebo zavolajte: <strong>+421 900 000 000</strong>.</p>
-
-          <p class="small">Sledujte nás: (miesto pre odkazy na sociálne siete)</p>
-        </section>
+      <div class="card">
+        <h3>Logika a Olympijská Matematika</h3>
+        <p>Riešenie logických úloh, hádaniek a príprava na matematické olympiády.</p>
+        <p><strong>Vek:</strong> 9–11, 12–13</p>
+        <p><strong>Časy:</strong> Stredy 15:00–16:00</p>
       </div>
+    </div>
+  </section>
 
-      <aside>
-        <div class="panel">
-          <div class="card contact-cta">
-            <h4>Prihláste sa</h4>
-            <p class="small">Zarezervujte skúšobnú hodinu zadarmo.</p>
-            <a href="mailto:info@kolaj.sk">Napíšte nám</a>
-          </div>
+  <section id="doucovanie">
+    <h2>Ponuka doučovania</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Matematika</h3>
+        <p>Skupinové aj individuálne doučovanie pre deti 10–15 rokov.</p>
+      </div>
+      <div class="card">
+        <h3>Slovenčina</h3>
+        <p>Pomoc s gramatikou, slohmi a prípravou na testy.</p>
+      </div>
+      <div class="card">
+        <h3>Angličtina</h3>
+        <p>Doučovanie jazykových zručností a príprava na skúšky.</p>
+      </div>
+    </div>
+  </section>
 
-          <div class="card" style="margin-top:12px">
-            <h4>Rýchle odkazy</h4>
-            <ul class="small">
-              <li><a href="#kruzky">Informácie o krúžkoch</a></li>
-              <li><a href="#doucovanie">Informácie o doučovaní</a></li>
-              <li><a href="#harmonogram">Časy</a></li>
-            </ul>
-          </div>
+  <section id="profily">
+    <h2>Vedúci krúžkov a doučovania</h2>
+    <p style="text-align:center;">Profily lektorov (môžete sem pridať fotky a stručný opis každého).</p>
+  </section>
 
-          <div class="card" style="margin-top:12px">
-            <h4>Pravidlá a bezpečnosť</h4>
-            <p class="small">Bezpečné online prostredie – dohľad lektora, žiadne verejné chaty, rodičovský súhlas.</p>
-          </div>
-        </div>
-      </aside>
-    </main>
+  <section id="cas">
+    <h2>Časový harmonogram</h2>
+    <p style="text-align:center;">Rozpis všetkých aktivít pre deti podľa veku a predmetu.</p>
+  </section>
 
-    <footer>
-      <p>&copy; 2025 Kolaj — Klub Online Logiky a Jazyka. Všetky práva vyhradené.</p>
-    </footer>
-  </div>
+  <section id="cennik">
+    <h2>Cenník</h2>
+    <p style="text-align:center;">Informácie o cenách budú doplnené.</p>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <p style="text-align:center;">Napíšte nám na <a href="mailto:info@kolaj.sk">info@kolaj.sk</a></p>
+    <div style="text-align:center;">
+      <a href="mailto:info@kolaj.sk" class="button">Napísať email</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Kolaj – Klub Online Logiky a Jazyka</p>
+  </footer>
 </body>
 </html>
+```
